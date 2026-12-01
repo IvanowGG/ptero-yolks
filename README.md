@@ -4,8 +4,8 @@
 
 **Small, non-root, multi-arch Docker images ("yolks") for Pterodactyl and Pelican panels.**
 
-[![CI](https://github.com/OWNER/ptero-yolks/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/ptero-yolks/actions/workflows/ci.yml)
-[![Release](https://github.com/OWNER/ptero-yolks/actions/workflows/release.yml/badge.svg)](https://github.com/OWNER/ptero-yolks/actions/workflows/release.yml)
+[![CI](https://github.com/IvanowGG/ptero-yolks/actions/workflows/ci.yml/badge.svg)](https://github.com/IvanowGG/ptero-yolks/actions/workflows/ci.yml)
+[![Release](https://github.com/IvanowGG/ptero-yolks/actions/workflows/release.yml/badge.svg)](https://github.com/IvanowGG/ptero-yolks/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Docker](https://img.shields.io/badge/docker-multi--arch-2496ED?logo=docker&logoColor=white)
 ![Platforms](https://img.shields.io/badge/platforms-amd64%20%7C%20arm64-555)
@@ -27,15 +27,15 @@
 ## Quick start
 
 ```bash
-docker pull ghcr.io/OWNER/ptero-yolks:java_21
+docker pull ghcr.io/ivanowgg/ptero-yolks:java_21
 docker run --rm -e STARTUP='java -version && echo running on port {{SERVER_PORT}}' \
-  -e SERVER_PORT=25565 ghcr.io/OWNER/ptero-yolks:java_21
+  -e SERVER_PORT=25565 ghcr.io/ivanowgg/ptero-yolks:java_21
 ```
 
 In the panel, add the image to an egg (**Admin → Nests → Egg → Docker Images**):
 
 ```text
-Java 21|ghcr.io/OWNER/ptero-yolks:java_21
+Java 21|ghcr.io/ivanowgg/ptero-yolks:java_21
 ```
 
 ## Images
@@ -76,7 +76,7 @@ If `STARTUP` is empty it exits with a clear error instead of starting a shell.
 
 | Way | Command |
 |-----|---------|
-| Pull from GHCR | `docker pull ghcr.io/OWNER/ptero-yolks:<tag>` |
+| Pull from GHCR | `docker pull ghcr.io/ivanowgg/ptero-yolks:<tag>` |
 | Build one locally | `docker build -f java/Dockerfile --build-arg JAVA_VERSION=21 -t ptero-yolks:java_21 .` |
 | Build and test all | `scripts/test.sh` |
 | Your own registry | Fork, then the **Release** workflow pushes to `ghcr.io/<you>/ptero-yolks` with no secrets to set |
@@ -89,7 +89,7 @@ Run a yolk outside the panel exactly like Wings would:
 docker run --rm -it -p 25565:25565 -v "$PWD/server:/home/container" \
   -e SERVER_MEMORY=2048 -e SERVER_JARFILE=paper.jar \
   -e STARTUP='java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JARFILE}} nogui' \
-  ghcr.io/OWNER/ptero-yolks:java_21
+  ghcr.io/ivanowgg/ptero-yolks:java_21
 ```
 
 Output of the smoke test for one image:
@@ -155,7 +155,7 @@ The test runs each image with a startup line that mixes placeholders, `$(...)` a
 
 ## Related
 
-- [ptero-eggs](https://github.com/OWNER/ptero-eggs): eggs that use these images
+- [ptero-eggs](https://github.com/IvanowGG/ptero-eggs): eggs that use these images
 
 ## License
 

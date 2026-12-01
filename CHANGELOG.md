@@ -15,5 +15,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `scripts/test.sh` Wings-style smoke test for every image, including a graceful `docker stop` check.
 - CI: shellcheck, hadolint, per-image build and test. Release: multi-arch (amd64/arm64) push to GHCR, weekly rebuilds, GitHub release on `v*` tags.
 
-[Unreleased]: https://github.com/OWNER/ptero-yolks/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/OWNER/ptero-yolks/releases/tag/v1.0.0
+[Unreleased]: https://github.com/IvanowGG/ptero-yolks/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/IvanowGG/ptero-yolks/releases/tag/v1.0.0
