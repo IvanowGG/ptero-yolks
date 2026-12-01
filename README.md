@@ -143,7 +143,7 @@ SKIP_BUILD=1 scripts/test.sh    # test already built images
 shellcheck entrypoint.sh scripts/*.sh
 ```
 
-The test runs each image with a startup line that mixes placeholders, `$(...)` and `&&`, and checks: placeholders expanded, user `container` with uid 988, working directory `/home/container`, `tini` as PID 1, the console line printed, an empty `STARTUP` rejected, and invalid placeholders left alone.
+The test runs each image with a startup line that mixes placeholders, `$(...)` and `&&`, and checks: placeholders expanded, user `container` with uid 988, working directory `/home/container`, `tini` as PID 1, the console line printed, an empty `STARTUP` rejected, invalid placeholders left alone, and `docker stop` delivering SIGINT through tini so the server exits cleanly with code 0.
 
 ## Roadmap
 

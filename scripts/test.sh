@@ -80,6 +80,25 @@ while IFS= read -r entry; do
         ok=0
     fi
 
+    # `docker stop` (SIGINT via STOPSIGNAL) must reach the server through tini
+    # and let it shut down cleanly with exit code 0.
+    name="yolk-test-$$"
+    # shellcheck disable=SC2016
+    docker run -d --name "$name" \
+        -e STARTUP='trap "echo graceful-stop; exit 0" INT TERM; while true; do sleep 1; done' \
+        "$image" >/dev/null
+    sleep 1
+    docker stop -t 10 "$name" >/dev/null
+    stop_log=$(docker logs "$name" 2>&1 | tail -n1)
+    stop_code=$(docker inspect "$name" --format '{{.State.ExitCode}}')
+    docker rm "$name" >/dev/null
+    if [ "$stop_log" != "graceful-stop" ] || [ "$stop_code" != "0" ]; then
+        red "  graceful stop failed (log: $stop_log, exit: $stop_code)"
+        ok=0
+    else
+        echo "  | docker stop -> graceful-stop (exit 0)"
+    fi
+
     size=$(docker image inspect "$image" --format '{{.Size}}')
     printf '%s\n' "$output" | sed 's/^/  | /'
     if [ "$ok" = 1 ]; then
