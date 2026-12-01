@@ -121,6 +121,8 @@ Build arguments: `JAVA_VERSION`, `NODE_VERSION`, `PYTHON_VERSION`, `BUN_VERSION`
 |---|---|
 | ![test run](docs/screenshots/test-run.png) | ![java](docs/screenshots/java-run.png) |
 
+![How ptero-yolks and ptero-eggs fit together](docs/screenshots/architecture.png)
+
 ## Project structure
 
 ```text
@@ -154,7 +156,6 @@ The test runs each image with a startup line that mixes placeholders, `$(...)` a
 ## Related
 
 - [ptero-eggs](https://github.com/OWNER/ptero-eggs): eggs that use these images
-- [dockup](https://github.com/OWNER/dockup): setup wizard for plain Docker Compose hosting
 
 ## License
 
