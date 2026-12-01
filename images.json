@@ -1,0 +1,10 @@
+[
+  { "family": "java",   "arg": "JAVA_VERSION",   "version": "21",     "tag": "java_21" },
+  { "family": "java",   "arg": "JAVA_VERSION",   "version": "25",     "tag": "java_25" },
+  { "family": "nodejs", "arg": "NODE_VERSION",   "version": "22",     "tag": "nodejs_22" },
+  { "family": "nodejs", "arg": "NODE_VERSION",   "version": "24",     "tag": "nodejs_24" },
+  { "family": "python", "arg": "PYTHON_VERSION", "version": "3.13",   "tag": "python_3.13" },
+  { "family": "bun",    "arg": "BUN_VERSION",    "version": "1",      "tag": "bun_1" },
+  { "family": "go",     "arg": "GO_VERSION",     "version": "1.25",   "tag": "go_1.25" },
+  { "family": "debian", "arg": "DEBIAN_RELEASE", "version": "trixie", "tag": "debian" }
+]
