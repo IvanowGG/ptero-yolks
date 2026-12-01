@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: shellcheck
+        run: shellcheck entrypoint.sh scripts/*.sh
+      - name: hadolint
+        run: |
+          for f in */Dockerfile; do
+            echo "::group::$f"
+            docker run --rm -i hadolint/hadolint:latest-debian hadolint --ignore DL3008 - < "$f"
+            echo "::endgroup::"
+          done
+      - name: images.json is valid
+        run: jq -e 'length > 0 and all(.[]; .family and .arg and .version and .tag)' images.json
+
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.read.outputs.images }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: read
+        run: echo "images=$(jq -c . images.json)" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: [lint, matrix]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJSON(needs.matrix.outputs.images) }}
+    name: test ${{ matrix.image.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and smoke-test
+        run: scripts/test.sh "${{ matrix.image.tag }}"
